@@ -1,0 +1,17 @@
+{
+  "name": "claude-quota-statusline",
+  "build": { "dockerfile": "Containerfile" },
+  "remoteUser": "dev",
+  "updateRemoteUserUID": false,
+  "runArgs": [
+    "--userns=keep-id:uid=1000,gid=1000",
+    "--cap-drop=all",
+    "--security-opt=no-new-privileges"
+  ],
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/claude-quota-statusline,type=bind",
+  "workspaceFolder": "/workspaces/claude-quota-statusline",
+  "mounts": [
+    "source=${localWorkspaceFolder}/.devcontainer,target=/workspaces/claude-quota-statusline/.devcontainer,type=bind,readonly",
+    "source=${localWorkspaceFolder}/.git,target=/workspaces/claude-quota-statusline/.git,type=bind,readonly"
+  ]
+}
